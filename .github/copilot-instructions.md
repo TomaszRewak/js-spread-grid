@@ -42,6 +42,8 @@ formatting: [
 
 Specialized formatting paths use `getReducedFormatting()` to exclude unrelated fields. Context menus resolve `value`, `text`, and `contextMenu` only on opening in `core/contextMenu.js`; do not include menu functions in render or hover resolvers. Layout menu construction and icons live in their consuming core modules. Popup flip-and-snap placement is implemented locally in `core/contextMenu.js` and `core/tooltip.js`.
 
+Context menus use `window.visualViewport` bounds and offsets when available, falling back to document viewport dimensions. Keep event coordinates and menu sizes in CSS pixels; do not apply canvas resolution or device-pixel-ratio scaling. Constrain root menus and submenus to the visible viewport, including when zoomed.
+
 `selectionText` is resolved by input formatting for double-click editing and clipboard copying only; exclude it from render, hover, sorting, and measurement resolvers. Fall back with `selectionText ?? text` so an explicit empty string is respected. Custom filter formatting needs explicit row/column type selectors; unscoped rules do not override filter placeholders.
 
 ### Dash Wrapper Convention
